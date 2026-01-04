@@ -27,10 +27,13 @@ public class GameManager : MonoBehaviour
     public GameObject gameoverpanel;
     public GameObject gamepausepanel;
     public GameObject gamewinpanel;
-    [Header("Nhac nen")]
-    public AudioSource nhacnnen;
+    [Header("Nhac nen va sfx")]
+    public AudioSource nhacnen;
+    public AudioSource sfx;
+    public AudioClip sfxnoi;
+    public AudioClip sfxdoilai;
     public Image nhac;
-    public Sprite nhacbat;   
+    public Sprite nhacbat;
     public Sprite nhactat;
     private bool isMuted = false;
     [Header("Tham chieu doi tuong")]
@@ -42,7 +45,7 @@ public class GameManager : MonoBehaviour
     private Tile odautien;
     private bool isbusy = false;
     private bool ispaused = false;
-    public enum LevelType { lv1, lv2, lv3, lv4, lv5 }
+    public enum LevelType { lv1, lv2, lv3, lv4, lv5, lv6, lv7, lv8, lv9 }
     public LevelType currentLevelType = LevelType.lv1;
     void Start()
     {
@@ -57,7 +60,7 @@ public class GameManager : MonoBehaviour
         if (thoigianht > 0)
         {
             thoigianht -= Time.deltaTime;
-            if (thanhthoigian!= null)
+            if (thanhthoigian != null)
             {
                 thanhthoigian.maxValue = thoigiantd;
                 thanhthoigian.value = thoigianht;
@@ -79,18 +82,22 @@ public class GameManager : MonoBehaviour
 
         if (isMuted)
         {
-            nhacnnen.mute = true; 
+            nhacnen.mute = true;
             if (nhac) nhac.sprite = nhactat;
         }
         else
         {
-            nhacnnen.mute = false; 
+            nhacnen.mute = false;
             if (nhac) nhac.sprite = nhacbat;
         }
     }
+    public void Sfx(AudioClip clip)
+    {
+            sfx.PlayOneShot(clip);  
+    }
     void Taobang()
     {
-        grid = new int[cot + 2, hang + 2]; //tao khoang trong ben ngoai bang
+        grid = new int[cot + 2, hang + 2]; //bang co them vien xung quanh
         List<int> ids = new List<int>();
         int total = cot * hang;
         for (int i = 0; i < total / 2; i++)//moi cap xuat hien 2 lan
@@ -108,10 +115,9 @@ public class GameManager : MonoBehaviour
             {
                 int id = ids[idx++];
                 grid[x, y] = id;
-                // tao o trong game
-                GameObject go = Instantiate(tileprefab, new Vector3(x * spacing.x, y * spacing.y, 0), Quaternion.identity, transform); 
+                GameObject go = Instantiate(tileprefab, new Vector3(x * spacing.x, y * spacing.y, 0), Quaternion.identity, transform); //tao o trong game
                 Tile t = go.GetComponent<Tile>();
-                t.Init(x, y, id, icons[id - 1], AnO);
+                t.Init(x, y, id, icons[id - 1], AnO); //khoi tao o
                 tileMap[$"{x},{y}"] = t;
             }
         }
@@ -126,8 +132,8 @@ public class GameManager : MonoBehaviour
     {
         for (int i = 0; i < list.Count; i++)
         {
-            int r = Random.Range(i, list.Count);
-            T tmp = list[i]; list[i] = list[r];
+            int r = Random.Range(i, list.Count); //chon id ngau nhien
+            T tmp = list[i]; list[i] = list[r]; //hoan doi
             list[r] = tmp;
         }
     }
@@ -135,21 +141,20 @@ public class GameManager : MonoBehaviour
     void AnO(Tile t)
     {
         if (isbusy || isGameOver || t == odautien) return;
-        if (odautien == null) 
-        { 
-            odautien = t; 
-            odautien.SetSelected(true); 
+        if (odautien == null)
+        {
+            odautien = t;
+            odautien.SetSelected(true);
         }
         else
         {
             if (odautien.id == t.id)
             {
-                // tim duong noi
-                var path = TimDuong.Timduongdi(grid, new Vector2Int(odautien.x, odautien.y), new Vector2Int(t.x, t.y), cot + 2, hang + 2);
-                if (path != null) StartCoroutine(NoiO(odautien, t, path));// tim duoc thi xoa o
+                var path = TimDuong.Timduongdi(grid, new Vector2Int(odautien.x, odautien.y), new Vector2Int(t.x, t.y), cot + 2, hang + 2); //tim duong noi
+                if (path != null) StartCoroutine(NoiO(odautien, t, path));//tim duoc thi xoa o
                 else AnTiep(t);
             }
-            else AnTiep(t); // an sai thi an tiep
+            else AnTiep(t);
         }
     }
     void AnTiep(Tile n)
@@ -161,12 +166,12 @@ public class GameManager : MonoBehaviour
     IEnumerator NoiO(Tile a, Tile b, List<Vector2Int> path)
     {
         isbusy = true;
+        Sfx(sfxnoi);
         try
-        {
-            // ve duong noi linerender
-            linerenderer.positionCount = path.Count;
+        { 
+            linerenderer.positionCount = path.Count; //so diem tren duong 
             for (int i = 0; i < path.Count; i++)
-                linerenderer.SetPosition(i, new Vector3(path[i].x * spacing.x, path[i].y * spacing.y, -1f));
+                linerenderer.SetPosition(i, new Vector3(path[i].x * spacing.x, path[i].y * spacing.y, -1f)); //ve tung diem
             yield return new WaitForSeconds(0.2f);
             linerenderer.positionCount = 0;
             diemhientai += 10;
@@ -175,7 +180,7 @@ public class GameManager : MonoBehaviour
             int ax = a.x, ay = a.y, bx = b.x, by = b.y;
             grid[ax, ay] = 0; grid[bx, by] = 0; // xoa id
             tileMap.Remove($"{ax},{ay}"); tileMap.Remove($"{bx},{by}");//xoa trong tilemap
-            Destroy(a.gameObject); 
+            Destroy(a.gameObject);
             Destroy(b.gameObject);
             if (currentLevelType != LevelType.lv1) Xulylevel(ax, ay, bx, by);
             yield return new WaitForSeconds(0.15f);
@@ -187,7 +192,7 @@ public class GameManager : MonoBehaviour
     {
         isbusy = true;
         yield return new WaitForSeconds(1f);
-        if (levelhientai >= 5)
+        if (levelhientai >= 9)
         {
             Win();
         }
@@ -195,7 +200,8 @@ public class GameManager : MonoBehaviour
         {
             Time.timeScale = 1;
             levelhientai++;
-            currentLevelType = (LevelType)((levelhientai - 1) % 5);
+            luotdoi++;
+            currentLevelType = (LevelType)((levelhientai - 1) % 9);
             thoigianht = thoigiantd;
             UpdateUI();
             Taobang();
@@ -205,57 +211,185 @@ public class GameManager : MonoBehaviour
     void Xulylevel(int ax, int ay, int bx, int by)
     {
         if (currentLevelType == LevelType.lv2) //don xuong duoi
-        { 
+        {
             if (ay > by) { Xuly(ax, ay); Xuly(bx, by); }
             else { Xuly(bx, by); Xuly(ax, ay); }
         }
         else if (currentLevelType == LevelType.lv3) //don len tren
-        { 
+        {
             if (ay < by) { Xuly(ax, ay); Xuly(bx, by); }
             else { Xuly(bx, by); Xuly(ax, ay); }
         }
         else if (currentLevelType == LevelType.lv4) //don sang trai
-        { 
+        {
             if (ax > bx) { Xuly(ax, ay); Xuly(bx, by); }
             else { Xuly(bx, by); Xuly(ax, ay); }
         }
         else if (currentLevelType == LevelType.lv5) //don sang phai
-        { 
+        {
             if (ax < bx) { Xuly(ax, ay); Xuly(bx, by); }
             else { Xuly(bx, by); Xuly(ax, ay); }
         }
+        else if (currentLevelType == LevelType.lv6) //o nua tren len tren, o nua duoi xuong duoi
+        {
+            int giuahang = hang / 2;
+            if (ay > giuahang && by > giuahang)
+            {
+                if (ay < by) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else if (ay <= giuahang && by <= giuahang)
+            {
+                if (ay > by) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else
+            {
+                Xuly(ax, ay);
+                Xuly(bx, by);
+            }
+        }
+        else if (currentLevelType == LevelType.lv7) //o nua tren xuong duoi, o nua duoi len tren
+        {
+            int giuahang = hang / 2;
+            if (ay > giuahang && by > giuahang)
+            {
+                if (ay > by) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else if (ay <= giuahang && by <= giuahang)
+            {
+                if (ay < by) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else
+            {
+                Xuly(ax, ay);
+                Xuly(bx, by);
+            }
+        }
+        else if (currentLevelType == LevelType.lv8) //o nua trai sang trai, o nua phai sang phai
+        {
+            int giuacot = cot / 2;
+            if (ax <= giuacot && bx <= giuacot) 
+            {
+                if (ax < bx) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else if (ax > giuacot && bx > giuacot) 
+            {
+                if (ax > bx) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else
+            {
+                Xuly(ax, ay);
+                Xuly(bx, by);
+            }
+        }
+        else if (currentLevelType == LevelType.lv9) //o nua trai sang phai, o nua phai sang trai
+        {
+            int giuacot = cot / 2;
+            if (ax <= giuacot && bx <= giuacot)
+            {
+                if (ax > bx) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else if (ax > giuacot && bx > giuacot) 
+            {
+                if (ax < bx) { Xuly(ax, ay); Xuly(bx, by); }
+                else { Xuly(bx, by); Xuly(ax, ay); }
+            }
+            else
+            {
+                Xuly(ax, ay);
+                Xuly(bx, by);
+            }
+        }
     }
+
     // don o
     void Xuly(int x, int y)
     {
+        int giuahang = hang / 2;
+        int giuacot = cot / 2;
+
         switch (currentLevelType)
         {
-            case LevelType.lv2: 
-                for (int i = y; i < hang; i++) Sapxep(x, i, x, i + 1); //o hang tren gan xuong hang duoi
-                grid[x, hang] = 0;  //o hang cao nhat se mat
+            case LevelType.lv2:
+                for (int i = y; i < hang; i++) Sapxep(x, i, x, i + 1);
+                grid[x, hang] = 0;
                 break;
-            case LevelType.lv3: 
-                for (int i = y; i > 1; i--) Sapxep(x, i, x, i - 1); //o hang duoi gan len hang tren 
-                grid[x, 1] = 0; //o hang thap nhat se mat
+            case LevelType.lv3:
+                for (int i = y; i > 1; i--) Sapxep(x, i, x, i - 1);
+                grid[x, 1] = 0;
                 break;
-            case LevelType.lv4: 
-                for (int i = x; i < cot; i++) Sapxep(i, y, i + 1, y); //o cot phai gan sang cot trai
-                grid[cot, y] = 0; //o cot phai se mat
+            case LevelType.lv4:
+                for (int i = x; i < cot; i++) Sapxep(i, y, i + 1, y);
+                grid[cot, y] = 0;
                 break;
-            case LevelType.lv5: 
-                for (int i = x; i > 1; i--) Sapxep(i, y, i - 1, y);  //o cot trai gan sang cot phai
-                grid[1, y] = 0; //o cot trai se mat
+            case LevelType.lv5:
+                for (int i = x; i > 1; i--) Sapxep(i, y, i - 1, y);
+                grid[1, y] = 0;
+                break;
+            case LevelType.lv6:
+                if (y > giuahang) // o nua tren dich xuong duoi
+                {
+                    for (int i = y; i > giuahang + 1; i--) Sapxep(x, i, x, i - 1);
+                    grid[x, giuahang + 1] = 0;
+                }
+                else // o nua duoi dich len tren
+                {
+                    for (int i = y; i < giuahang; i++) Sapxep(x, i, x, i + 1);
+                    grid[x, giuahang] = 0;
+                }
+                break;
+            case LevelType.lv7:
+                if (y > giuahang) // o nua duoi tren dich len tren
+                {
+                    for (int i = y; i < hang; i++) Sapxep(x, i, x, i + 1);
+                    grid[x, hang] = 0;
+                }
+                else // o nua duoi dich xuong duoi
+                {
+                    for (int i = y; i > 1; i--) Sapxep(x, i, x, i - 1);
+                    grid[x, 1] = 0;
+                }
+                break;
+            case LevelType.lv8:
+                if (x <= giuacot) // o ben trai dich sang trai
+                {
+                    for (int i = x; i > 1; i--) Sapxep(i, y, i - 1, y);
+                    grid[1, y] = 0;
+                }
+                else // o ben phai dich sang phai
+                {
+                    for (int i = x; i < cot; i++) Sapxep(i, y, i + 1, y);
+                    grid[cot, y] = 0;
+                }
+                break;
+            case LevelType.lv9:
+                if (x <= giuacot) // o ben trai dich sang phai
+                {
+                    for (int i = x; i < giuacot; i++) Sapxep(i, y, i + 1, y);
+                    grid[giuacot, y] = 0;
+                }
+                else // o ben phai dich sang trai
+                {
+                    for (int i = x; i > giuacot + 1; i--) Sapxep(i, y, i - 1, y);
+                    grid[giuacot + 1, y] = 0;
+                }
                 break;
         }
     }
     void Sapxep(int targetX, int targetY, int fromX, int fromY)
     {
-        grid[targetX, targetY] = grid[fromX, fromY];// doi cho 
+        grid[targetX, targetY] = grid[fromX, fromY]; //doi id trong bang
         string fromKey = $"{fromX},{fromY}";
         if (tileMap.ContainsKey(fromKey))
         {
             Tile t = tileMap[fromKey]; //lay tham chieu cua o
-            t.x = targetX; t.y = targetY; 
+            t.x = targetX; t.y = targetY;
             StartCoroutine(SmoothMove(t.transform, new Vector3(targetX * spacing.x, targetY * spacing.y, 0)));
             tileMap[$"{targetX},{targetY}"] = t; //luu vao toa do moi
             tileMap.Remove(fromKey); //xoa toa do cu
@@ -271,20 +405,19 @@ public class GameManager : MonoBehaviour
     public void Doilai()
     {
         if (luotdoi <= 0 || isbusy) return;
-        luotdoi--; 
+        luotdoi--;
+        Sfx(sfxdoilai);
         UpdateUI();
-        List<int> ids = new List<int>(); 
+        List<int> ids = new List<int>();
         List<Tile> tiles = new List<Tile>();
-        //lay id va luu tham chieu o
-        foreach (var t in tileMap.Values) 
-        { 
-            ids.Add(t.id); tiles.Add(t); 
+        foreach (var t in tileMap.Values)
+        {
+            ids.Add(t.id); tiles.Add(t);
         }
         Xaotron(ids);
-        //gan lai id va sprite cho tung o
         for (int i = 0; i < tiles.Count; i++)
         {
-            tiles[i].id = ids[i]; 
+            tiles[i].id = ids[i];
             tiles[i].icon.sprite = icons[ids[i] - 1];
             grid[tiles[i].x, tiles[i].y] = ids[i];
         }
@@ -295,42 +428,44 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
         if (gamewinpanel) gamewinpanel.SetActive(true);
     }
-    void GameOver() 
-    { 
-        isGameOver = true; if (gameoverpanel) gameoverpanel.SetActive(true); 
+    void GameOver()
+    {
+        isGameOver = true; if (gameoverpanel) gameoverpanel.SetActive(true);
     }
     public void RestartGame()
     {
         Time.timeScale = 1;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name); 
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     public void PauseGame()
     {
         ispaused = !ispaused;
         Time.timeScale = 0;
         if (gamepausepanel) gamepausepanel.SetActive(true);
-        if(nhacnnen) nhacnnen.Pause();
+        if (nhacnen) nhacnen.Pause();
     }
     public void ResumeGame()
     {
         ispaused = false;
         Time.timeScale = 1;
         if (gamepausepanel) gamepausepanel.SetActive(false);
-        if (nhacnnen) nhacnnen.UnPause();
+        if (nhacnen) nhacnen.UnPause();
     }
     public void Home()
     {
+        if (nhacnen) nhacnen.Pause();
         SceneManager.LoadScene("Menu");
     }
     public void StartGame()
     {
+        Time.timeScale = 1;
         SceneManager.LoadScene("Game");
     }
     public void QuitGame()
     {
         Application.Quit();
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        #endif
+#endif
     }
 }
