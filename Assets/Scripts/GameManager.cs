@@ -36,6 +36,10 @@ public class GameManager : MonoBehaviour
     public Sprite nhacbat;
     public Sprite nhactat;
     private bool isMuted = false;
+    [Header("Level")]
+    public GameObject levelpanel;
+    public enum LevelType { lv1, lv2, lv3, lv4, lv5, lv6, lv7, lv8, lv9 }
+    public LevelType currentLevelType = LevelType.lv1;
     [Header("Tham chieu doi tuong")]
     public GameObject tileprefab;
     public Sprite[] icons;
@@ -45,13 +49,17 @@ public class GameManager : MonoBehaviour
     private Tile odautien;
     private bool isbusy = false;
     private bool ispaused = false;
-    public enum LevelType { lv1, lv2, lv3, lv4, lv5, lv6, lv7, lv8, lv9 }
-    public LevelType currentLevelType = LevelType.lv1;
     void Start()
     {
+        int levelbutton = PlayerPrefs.GetInt("SelectedLevel", 1);
+        levelhientai = levelbutton;
+        currentLevelType = (LevelType)(levelhientai - 1);
+
         thoigianht = thoigiantd;
-        UpdateUI();
+        diemhientai = 0;
+        Time.timeScale = 1;
         Taobang();
+        UpdateUI();
     }
     void Update()
     {
@@ -268,7 +276,7 @@ public class GameManager : MonoBehaviour
                 Xuly(bx, by);
             }
         }
-        else if (currentLevelType == LevelType.lv8) //o nua trai sang trai, o nua phai sang phai
+        else if (currentLevelType == LevelType.lv8) //o nua trai sang phai, o nua phai sang trai
         {
             int giuacot = cot / 2;
             if (ax <= giuacot && bx <= giuacot) 
@@ -287,7 +295,7 @@ public class GameManager : MonoBehaviour
                 Xuly(bx, by);
             }
         }
-        else if (currentLevelType == LevelType.lv9) //o nua trai sang phai, o nua phai sang trai
+        else if (currentLevelType == LevelType.lv9) //o nua trai sang trai, o nua phai sang phai
         {
             int giuacot = cot / 2;
             if (ax <= giuacot && bx <= giuacot)
@@ -333,48 +341,48 @@ public class GameManager : MonoBehaviour
                 grid[1, y] = 0;
                 break;
             case LevelType.lv6:
-                if (y > giuahang) // o nua tren dich xuong duoi
+                if (y > giuahang) // o nua tren dich len tren
                 {
                     for (int i = y; i > giuahang + 1; i--) Sapxep(x, i, x, i - 1);
                     grid[x, giuahang + 1] = 0;
                 }
-                else // o nua duoi dich len tren
+                else // o nua duoi dich xuong duoi
                 {
                     for (int i = y; i < giuahang; i++) Sapxep(x, i, x, i + 1);
                     grid[x, giuahang] = 0;
                 }
                 break;
             case LevelType.lv7:
-                if (y > giuahang) // o nua duoi tren dich len tren
+                if (y > giuahang) // o nua tren dich xuong duoi
                 {
                     for (int i = y; i < hang; i++) Sapxep(x, i, x, i + 1);
                     grid[x, hang] = 0;
                 }
-                else // o nua duoi dich xuong duoi
+                else // o nua duoi dich len tren
                 {
                     for (int i = y; i > 1; i--) Sapxep(x, i, x, i - 1);
                     grid[x, 1] = 0;
                 }
                 break;
             case LevelType.lv8:
-                if (x <= giuacot) // o ben trai dich sang trai
+                if (x <= giuacot) // o ben trai dich sang phai
                 {
                     for (int i = x; i > 1; i--) Sapxep(i, y, i - 1, y);
                     grid[1, y] = 0;
                 }
-                else // o ben phai dich sang phai
+                else // o ben phai dich sang trai
                 {
                     for (int i = x; i < cot; i++) Sapxep(i, y, i + 1, y);
                     grid[cot, y] = 0;
                 }
                 break;
             case LevelType.lv9:
-                if (x <= giuacot) // o ben trai dich sang phai
+                if (x <= giuacot) // o ben trai dich sang trai
                 {
                     for (int i = x; i < giuacot; i++) Sapxep(i, y, i + 1, y);
                     grid[giuacot, y] = 0;
                 }
-                else // o ben phai dich sang trai
+                else // o ben phai dich sang phai
                 {
                     for (int i = x; i > giuacot + 1; i--) Sapxep(i, y, i - 1, y);
                     grid[giuacot + 1, y] = 0;
@@ -422,19 +430,30 @@ public class GameManager : MonoBehaviour
             grid[tiles[i].x, tiles[i].y] = ids[i];
         }
     }
-    void Win()
+    public void ChonLevel(int level)
+    {
+        PlayerPrefs.SetInt("SelectedLevel", level);
+        SceneManager.LoadScene("Game");
+    }
+    public void Banglevel()
+    {
+        levelpanel.SetActive(true);
+    }
+    public void Win()
     {
         isGameOver = true;
         Time.timeScale = 0;
         if (gamewinpanel) gamewinpanel.SetActive(true);
     }
-    void GameOver()
+    public void GameOver()
     {
         isGameOver = true; if (gameoverpanel) gameoverpanel.SetActive(true);
     }
     public void RestartGame()
     {
         Time.timeScale = 1;
+        PlayerPrefs.SetInt("SelectedLevel", levelhientai);
+        PlayerPrefs.Save();
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
     public void PauseGame()

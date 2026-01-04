@@ -98,7 +98,7 @@ ScriptedImporter:
     addSortingGroup: 1
     addShadowCasters: 0
   importFileNodeState: 1
-  platformSettingsDirtyTick: 639028151774273647
+  platformSettingsDirtyTick: 639031759060060843
   textureAssetName: 
   singleSpriteImportData:
   - name: 
@@ -125,7 +125,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: UI
     originalName: 
-    pivot: {x: 0.56078434, y: -0.08960574}
+    pivot: {x: 0.6629116, y: -0.18788819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -133,9 +133,9 @@ ScriptedImporter:
       serializedVersion: 2
       x: 4
       y: 4
-      width: 255
-      height: 279
-    spriteID: a91ad8c2e74a55d43a5b21ecac1eadba
+      width: 2308
+      height: 2576
+    spriteID: 0089c6ba46532254588bd38b0b7ea174
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -153,11 +153,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 9
-      y: 249
-      width: 32
-      height: 32
-    spriteID: 75dcf530f76e50143b7629a53ee023e2
+      x: 4
+      y: 1556
+      width: 1536
+      height: 1024
+    spriteID: 9a78ce9585b32094d8f8cdb6717d48a2
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -174,11 +174,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 62
-      y: 249
-      width: 32
-      height: 32
-    spriteID: 978f0a57cfa5d84468aded0387596fe2
+      x: 145
+      y: 1117
+      width: 424
+      height: 319
+    spriteID: 212f9ed4978fed64aa58794656faa810
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -195,11 +195,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 119
-      y: 250
-      width: 32
-      height: 32
-    spriteID: 2e459f3d077e93b459b6db99c31a6817
+      x: 689
+      y: 1117
+      width: 423
+      height: 319
+    spriteID: 13fe0f159457e6f489a530b4e7636018
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -216,11 +216,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 174
-      y: 250
-      width: 32
-      height: 32
-    spriteID: 3f90662c26fb9984b98779c0b1f1d2db
+      x: 1235
+      y: 1111
+      width: 423
+      height: 318
+    spriteID: 4f25546c569bbf44ca078855b190d5dd
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -237,11 +237,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 227
-      y: 251
-      width: 32
-      height: 32
-    spriteID: 33f16b80e47ce7e499ff9ffbf5f439cb
+      x: 1820
+      y: 1083
+      width: 492
+      height: 396
+    spriteID: f7b7d405114af5f4cb8d30466bf26489
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -258,158 +258,11 @@ ScriptedImporter:
     customData: 
     rect:
       serializedVersion: 2
-      x: 9
-      y: 201
-      width: 32
-      height: 32
-    spriteID: 9bc3c5a6990185d41b984a8818c3f3e4
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_6
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 63
-      y: 201
-      width: 32
-      height: 32
-    spriteID: 5fc6fa23d625efe4e9fc5aa6b0e9ff54
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_7
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 119
-      y: 201
-      width: 32
-      height: 32
-    spriteID: 2bb9e1f5d847f1c4ba1805ab257fd78d
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_8
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 6
-      y: 134
-      width: 150
-      height: 36
-    spriteID: 246bd1ad3247fa04a8894c79c0fc092e
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_9
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 8
-      y: 91
-      width: 150
-      height: 36
-    spriteID: 10e140afdeac45b4e83b6e5fb4840eda
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_10
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 6
-      y: 49
-      width: 150
-      height: 36
-    spriteID: ca31167d175de0c4ab19d659571e0e7f
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_11
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
       x: 4
       y: 4
-      width: 150
-      height: 36
-    spriteID: fef8c57d90fd45e4e8d5dd60348a243d
-    spriteBone: []
-    spriteOutline: []
-    vertices: []
-    spritePhysicsOutline: []
-    indices: 
-    edges: []
-    tessellationDetail: 0
-    uvTransform: {x: 0, y: 0}
-  - name: UI_12
-    originalName: 
-    pivot: {x: 0.5, y: 0.5}
-    alignment: 0
-    border: {x: 0, y: 0, z: 0, w: 0}
-    customData: 
-    rect:
-      serializedVersion: 2
-      x: 191
-      y: 5
-      width: 32
-      height: 32
-    spriteID: f0f238606d54c4c4ab6f3fd894aaf14d
+      width: 1536
+      height: 1024
+    spriteID: 662850e64d5096342bb586a6d0f3421e
     spriteBone: []
     spriteOutline: []
     vertices: []
@@ -435,11 +288,11 @@ ScriptedImporter:
       frameIndex: 0
       additiveSortOrder: 0
       cellRect:
-        x: 17
-        y: 25
-        width: 255
-        height: 279
-      spriteId: a91ad8c2e74a55d43a5b21ecac1eadba
+        x: 0
+        y: 484
+        width: 2308
+        height: 2576
+      spriteId: 0089c6ba46532254588bd38b0b7ea174
     linkedCells: []
     parentIndex: -1
   platformSettings:
@@ -468,11 +321,11 @@ ScriptedImporter:
     allowsAlphaSplitting: 0
     androidETC2FallbackOverride: 0
   - name: Standalone
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
-    maxTextureSize: 16384
+    maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 4
     textureCompression: 0
     compressionQuality: 50
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -554,5 +407,5 @@ ScriptedImporter:
   generatePhysicsShape: 0
   secondarySpriteTextures: []
   spritePackingTag: 
-  canvasSize: {x: 320, y: 320}
-  previousTextureSize: {x: 512, y: 512}
+  canvasSize: {x: 3060, y: 3060}
+  previousTextureSize: {x: 4096, y: 4096}
